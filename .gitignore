@@ -1,0 +1,13 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Local build notes (not part of the public repo)
+plans/
+
+# Data — keep the repo light; only a few sample images are committed
+samples/cord/*.png
+samples/cord/*.jpg
+batch_results.json

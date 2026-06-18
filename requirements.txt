@@ -1,0 +1,24 @@
+# Core
+pydantic>=2.0
+python-dotenv
+
+# Dataset (CORD receipts)
+datasets
+pillow
+
+# Document reading
+pdfplumber          # native text from digital PDFs
+pypdf               # PDF utilities
+easyocr             # OCR for scanned/photographed docs (returns per-detection confidence)
+# pytesseract       # alternative OCR (needs system 'tesseract' installed)
+
+# LLM extraction (local, zero-cost via Ollama)
+ollama
+
+# API
+fastapi
+uvicorn[standard]
+python-multipart    # file uploads
+
+# Optional review UI
+# streamlit
