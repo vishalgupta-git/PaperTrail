@@ -9,8 +9,8 @@ pillow
 # Document reading
 pdfplumber          # native text from digital PDFs
 pypdf               # PDF utilities
-easyocr             # OCR for scanned/photographed docs (returns per-detection confidence)
-# pytesseract       # alternative OCR (needs system 'tesseract' installed)
+paddleocr>=3.7,<4   # OCR for scanned/photographed docs (rec_texts/rec_scores API is 3.x)
+paddlepaddle>=3.2   # PaddleOCR inference backend (use paddlepaddle-gpu for CUDA)
 
 # LLM extraction (local, zero-cost via Ollama)
 ollama

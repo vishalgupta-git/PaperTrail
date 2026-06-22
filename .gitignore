@@ -11,3 +11,4 @@ plans/
 samples/cord/*.png
 samples/cord/*.jpg
 batch_results.json
+samples/
