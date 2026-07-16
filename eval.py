@@ -1,5 +1,4 @@
-from ingest import ingest 
-from extract import extract_receipt
+from extract import extract
 from validate import validate,ValidationReport
 from pathlib import Path
 import json
@@ -9,9 +8,8 @@ FOLDER_PATH = 'samples/cord'
 
 
 def png_report(file_path)->ValidationReport:
-    ing = ingest(file_path)
-    text =extract_receipt(ing.text)
-    return validate(text,ing.confidence)
+    text = extract(file_path,True)
+    return validate(text)
 
 def json_report(file_path)->float|None:
     with open(file_path) as p:
@@ -21,13 +19,13 @@ def json_report(file_path)->float|None:
 
 def measure_accuracy(predicted:ValidationReport,actual:float|None):
     if predicted.receipt.total == actual:
-        return True 
+        return True
 
 
 
 
 if __name__ == '__main__':
- 
+
     score = 0
 
     for img in Path(FOLDER_PATH).glob("*.png"):

@@ -1,9 +1,8 @@
 from fastapi import FastAPI,UploadFile,File
 from pathlib import Path
 import tempfile
-from ingest import ingest
 from validate import validate
-from extract import extract_receipt
+from extract import extract
 
 
 app =FastAPI(title='Document Extractor')
@@ -25,15 +24,11 @@ async def extract_endpoint(file : UploadFile = File(...)):
     with tempfile.NamedTemporaryFile(delete=True,suffix=suffix) as tmp:
         tmp.write(await file.read())
         tmp.flush()
-        ing = ingest(tmp.name)
-        receipt = extract_receipt(ing.text)
-        report = validate(receipt,ing.confidence)
+        receipt = extract(tmp.name)
+        report = validate(receipt)
 
         return {
             'data' : report.receipt.model_dump(),
-            'source' : ing.source,
             'checks' : report.checks,
-            'confidence' : report.confidence,
             'need_review' : report.needs_review,
         }
-        
