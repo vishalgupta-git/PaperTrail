@@ -1,10 +1,10 @@
-from paddleocr import PaddleOCR
-from dataclasses import dataclass
-from dotenv import load_dotenv
-
 import logging
 import os
 import warnings
+from dataclasses import dataclass
+
+from dotenv import load_dotenv
+from paddleocr import PaddleOCR
 
 warnings.filterwarnings('ignore')
 logging.getLogger('paddlex').setLevel(logging.ERROR)

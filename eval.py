@@ -3,7 +3,7 @@ import json
 import os
 import statistics
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from extract import ExtractionError, extract
@@ -68,7 +68,7 @@ def run_eval(folder: Path) -> dict:
         "model": os.getenv("OLLAMA_VLM_MODEL", "qwen2.5vl:7b"),
         "host": os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"),
         "folder": str(folder),
-        "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
         "tolerance": TOLERANCE,
         "correct": correct,
         "scored": scored,

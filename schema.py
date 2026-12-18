@@ -1,5 +1,5 @@
-from pydantic import BaseModel,Field,field_validator
-from typing import Optional
+
+from pydantic import BaseModel, Field, field_validator
 
 
 def clean_no(v)->float|None:
@@ -13,18 +13,18 @@ def clean_no(v)->float|None:
 
 class LineItem(BaseModel):
     name: str = Field(description="Item Name")
-    quantity : Optional[float] = Field(default=None,description="item quantity")
-    unit_price : Optional[float] = Field(default=None,description="Per Unit Price")
-    price:Optional[float] = Field(default=None,description='Line Total')
+    quantity : float | None = Field(default=None,description="item quantity")
+    unit_price : float | None = Field(default=None,description="Per Unit Price")
+    price:float | None = Field(default=None,description='Line Total')
 
 
 class Receipt(BaseModel):
-    merchant : Optional[str] = Field(default=None,description="Store")
+    merchant : str | None = Field(default=None,description="Store")
     items : list[LineItem] = Field(default_factory=list)
-    subtotal: Optional[float] = Field(default=None)
-    tax : Optional[float] =Field(default=None)
-    service_charge: Optional[float] = Field(default=None)
-    total : Optional[float] =Field(default=None)
+    subtotal: float | None = Field(default=None)
+    tax : float | None =Field(default=None)
+    service_charge: float | None = Field(default=None)
+    total : float | None =Field(default=None)
     
     @field_validator('subtotal','tax','service_charge','total',mode='before')
     @classmethod
