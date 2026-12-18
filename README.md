@@ -46,7 +46,7 @@ Measured on 18 scoreable receipts from the [CORD-v2](https://huggingface.co/data
 | **Image-only VLM · qwen2.5vl:7b** | **83% (15/18)** | ~113 s (CPU)¹ |
 | Image-only VLM · qwen2.5vl:3b | 78% (14/18) | ~78 s (CPU)¹ |
 
-<sub>¹ Ollama 0.18 reserves a ~7.3 GB vision-encoder buffer for Qwen2.5-VL (any parameter size), which doesn't fit an 8 GB RTX 3060 Ti — both VLM runs fell back to CPU. On a ≥12 GB GPU or Apple Silicon the same extraction takes seconds.</sub>
+<sub>¹ Ollama 0.18 reserves a ~7.3 GB vision-encoder buffer for Qwen2.5-VL (any parameter size), which doesn't fit an 8 GB RTX 3060 Ti — both VLM runs fell back to CPU. On a ≥12 GB GPU or Apple Silicon the same extraction should be much faster (not measured).</sub>
 
 **The speed price, paid knowingly** — raw OCR is orders of magnitude faster than a VLM:
 
