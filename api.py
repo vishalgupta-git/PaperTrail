@@ -2,16 +2,19 @@ import tempfile
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from pydantic import BaseModel
 
 from extract import ExtractionError, extract
+from schema import Receipt
 from validate import validate
 
-app = FastAPI(title="Document Extractor")
+app = FastAPI(title="PaperTrail", description="Receipt image → schema-validated JSON via a local vision-LLM")
 
 
-@app.get("/")
-def root():
-    return "Welcome"
+class ExtractResponse(BaseModel):
+    data: Receipt
+    checks: dict[str, bool]
+    needs_review: list[str]
 
 
 @app.get("/health")
@@ -19,8 +22,8 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-@app.post("/extract")
-def extract_endpoint(file: UploadFile = File(...)):
+@app.post("/extract", response_model=ExtractResponse)
+def extract_endpoint(file: UploadFile = File(...)) -> ExtractResponse:
     suffix = Path(file.filename or "upload").suffix
 
     with tempfile.NamedTemporaryFile(suffix=suffix) as tmp:
@@ -34,8 +37,8 @@ def extract_endpoint(file: UploadFile = File(...)):
             raise HTTPException(status_code=502, detail=str(e))
 
     report = validate(receipt)
-    return {
-        "data": report.receipt.model_dump(),
-        "checks": report.checks,
-        "needs_review": report.needs_review,
-    }
+    return ExtractResponse(
+        data=report.receipt,
+        checks=report.checks,
+        needs_review=report.needs_review,
+    )

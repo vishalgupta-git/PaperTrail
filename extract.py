@@ -27,6 +27,19 @@ class ExtractionError(Exception):
     """The VLM call failed or returned output that doesn't fit the schema."""
 
 
+_client: ollama.Client | None = None
+
+
+def _get_client() -> ollama.Client:
+    global _client
+    if _client is None:
+        _client = ollama.Client(
+            host=os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"),
+            timeout=float(os.getenv("EXTRACT_TIMEOUT", "180")),
+        )
+    return _client
+
+
 def downscale_img(path: str, side: int = 1280) -> bytes:
     try:
         im = Image.open(path).convert("RGB")
@@ -40,7 +53,7 @@ def downscale_img(path: str, side: int = 1280) -> bytes:
 
 def extract(file_path: str) -> Receipt:
     image = downscale_img(file_path)
-    client = ollama.Client(host=os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"))
+    client = _get_client()
     try:
         response = client.chat(
             model=os.getenv("OLLAMA_VLM_MODEL", "qwen2.5vl:7b"),

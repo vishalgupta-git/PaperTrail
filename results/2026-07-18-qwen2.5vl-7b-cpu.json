@@ -1,0 +1,156 @@
+{
+  "summary": {
+    "model": "qwen2.5vl:7b",
+    "accuracy": "15/18",
+    "mean_s": 109.88,
+    "median_s": 113.21,
+    "min_s": 54.51,
+    "max_s": 183.0
+  },
+  "rows": [
+    {
+      "img": "test_0.png",
+      "ok": true,
+      "pred": 60.0,
+      "actual": 60.0,
+      "s": 85.0,
+      "err": null
+    },
+    {
+      "img": "test_1.png",
+      "ok": true,
+      "pred": 91000.0,
+      "actual": 91000.0,
+      "s": 183.0,
+      "err": null
+    },
+    {
+      "img": "test_10.png",
+      "ok": true,
+      "pred": 17000.0,
+      "actual": 17000.0,
+      "s": 66.4,
+      "err": null
+    },
+    {
+      "img": "test_11.png",
+      "ok": true,
+      "pred": 230000.0,
+      "actual": 230000.0,
+      "s": 66.1,
+      "err": null
+    },
+    {
+      "img": "test_12.png",
+      "ok": true,
+      "pred": 120000.0,
+      "actual": 120000.0,
+      "s": 74.8,
+      "err": null
+    },
+    {
+      "img": "test_13.png",
+      "ok": false,
+      "pred": 46.636,
+      "actual": 51.3,
+      "s": 170.4,
+      "err": null
+    },
+    {
+      "img": "test_14.png",
+      "ok": true,
+      "pred": 281435.0,
+      "actual": 281435.0,
+      "s": 154.3,
+      "err": null
+    },
+    {
+      "img": "test_15.png",
+      "ok": true,
+      "pred": 63.0,
+      "actual": 63.0,
+      "s": 73.6,
+      "err": null
+    },
+    {
+      "img": "test_16.png",
+      "ok": true,
+      "pred": 70000.0,
+      "actual": 70000.0,
+      "s": 179.1,
+      "err": null
+    },
+    {
+      "img": "test_18.png",
+      "ok": true,
+      "pred": 156000.0,
+      "actual": 156000.0,
+      "s": 55.1,
+      "err": null
+    },
+    {
+      "img": "test_19.png",
+      "ok": false,
+      "pred": 1600000000000000.0,
+      "actual": 176000.0,
+      "s": 54.7,
+      "err": null
+    },
+    {
+      "img": "test_2.png",
+      "ok": false,
+      "pred": 2800000000000000.0,
+      "actual": 28000.0,
+      "s": 124.1,
+      "err": null
+    },
+    {
+      "img": "test_3.png",
+      "ok": true,
+      "pred": 11000.0,
+      "actual": 11000.0,
+      "s": 138.5,
+      "err": null
+    },
+    {
+      "img": "test_4.png",
+      "ok": true,
+      "pred": 174600.0,
+      "actual": 174600.0,
+      "s": 133.7,
+      "err": null
+    },
+    {
+      "img": "test_5.png",
+      "ok": true,
+      "pred": 31.0,
+      "actual": 31.0,
+      "s": 102.4,
+      "err": null
+    },
+    {
+      "img": "test_6.png",
+      "ok": true,
+      "pred": 46000.0,
+      "actual": 46000.0,
+      "s": 131.0,
+      "err": null
+    },
+    {
+      "img": "test_7.png",
+      "ok": true,
+      "pred": 111000.0,
+      "actual": 111000.0,
+      "s": 54.5,
+      "err": null
+    },
+    {
+      "img": "test_8.png",
+      "ok": true,
+      "pred": 50000.0,
+      "actual": 50000.0,
+      "s": 130.9,
+      "err": null
+    }
+  ]
+}

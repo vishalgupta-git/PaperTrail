@@ -1,0 +1,9 @@
+{
+  "engine": "easyocr-cpu",
+  "first_call_incl_load_s": 1.17,
+  "mean_s": 3.16,
+  "median_s": 3.1,
+  "min_s": 1.37,
+  "max_s": 9.75,
+  "n": 19
+}

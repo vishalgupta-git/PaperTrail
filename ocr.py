@@ -1,12 +1,16 @@
 from paddleocr import PaddleOCR
 from dataclasses import dataclass
+from dotenv import load_dotenv
 
 import logging
+import os
 import warnings
 
 warnings.filterwarnings('ignore')
 logging.getLogger('paddlex').setLevel(logging.ERROR)
 logging.getLogger('paddleocr').setLevel(logging.ERROR)
+
+load_dotenv()
 
 @dataclass
 class OCRResults:
@@ -19,7 +23,11 @@ _reader = None
 def _get_reader():
     global _reader
     if _reader is None:
-        _reader = PaddleOCR(lang='en', use_textline_orientation=True, device='gpu')
+        _reader = PaddleOCR(
+            lang=os.getenv('OCR_LANG', 'en'),
+            use_textline_orientation=True,
+            device=os.getenv('OCR_DEVICE', 'cpu'),
+        )
     return _reader
 
 

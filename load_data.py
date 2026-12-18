@@ -40,12 +40,6 @@ if __name__ == "__main__":
     parser.add_argument("-e","--export",type=int,default=3,help="export N samples")
     args = parser.parse_args()
 
-    print(args)
-
-    if args.export:
-        export(args.export)
-
-
-
-
-    
+    if args.export <= 0:
+        parser.error("--export must be a positive number of samples")
+    export(args.export)

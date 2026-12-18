@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # Deliberately not requirements.txt: paddle/GPU deps aren't needed to
+      # test the schema, validation, eval scoring, and API layers.
+      - name: Install test dependencies
+        run: pip install pydantic pillow python-dotenv ollama fastapi httpx python-multipart pytest ruff
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Tests
+        run: pytest tests/ -q
