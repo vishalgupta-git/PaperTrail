@@ -23,7 +23,7 @@ def health() -> dict:
 
 
 @app.post("/extract", response_model=ExtractResponse)
-def extract_endpoint(file: UploadFile = File(...)) -> ExtractResponse:
+def extract_endpoint(file: UploadFile = File(...)) -> ExtractResponse:  # noqa: B008
     suffix = Path(file.filename or "upload").suffix
 
     with tempfile.NamedTemporaryFile(suffix=suffix) as tmp:

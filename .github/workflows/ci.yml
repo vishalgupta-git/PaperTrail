@@ -19,7 +19,7 @@ jobs:
       # Deliberately not requirements.txt: paddle/GPU deps aren't needed to
       # test the schema, validation, eval scoring, and API layers.
       - name: Install test dependencies
-        run: pip install pydantic pillow python-dotenv ollama fastapi httpx python-multipart pytest ruff
+        run: pip install pydantic pillow python-dotenv ollama fastapi httpx python-multipart pytest ruff==0.17.8
 
       - name: Lint
         run: ruff check .
